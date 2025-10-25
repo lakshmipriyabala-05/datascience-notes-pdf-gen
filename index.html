@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NumPy and Pandas Study Guide</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .no-print { display: none; }
+        }
+        
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20mm;
+            background: #f5f5f5;
+        }
+        
+        .page {
+            background: white;
+            padding: 25mm;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #1a1a1a;
+            border-bottom: 3px solid #2c3e50;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 20px;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+        }
+        
+        h3 {
+            color: #34495e;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        p {
+            margin-bottom: 12px;
+            text-align: justify;
+            color: #333;
+        }
+        
+        ul, ol {
+            margin-bottom: 15px;
+            padding-left: 25px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        strong {
+            color: #2c3e50;
+        }
+        
+        code {
+            background: #f8f9fa;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #e74c3c;
+        }
+        
+        pre {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        
+        .print-btn:hover {
+            background: #2980b9;
+        }
+        
+        .highlight-box {
+            background: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 3px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #ecf0f1;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <button class="print-btn no-print" onclick="window.print()">📄 Download PDF</button>
+    
+    <div class="page">
+        <h1>NumPy and Pandas Study Guide</h1>
+        
+        <h2>1. Advantages of Using NumPy Arrays</h2>
+        
+        <ul>
+            <li><strong>Memory Efficiency:</strong> NumPy arrays consume less memory compared to Python lists because they store data in contiguous memory blocks and use fixed data types, eliminating the overhead of Python object wrappers.</li>
+            
+            <li><strong>Speed and Performance:</strong> Operations on NumPy arrays are significantly faster (often 10-100x) than Python lists because they are implemented in C and support vectorized operations, eliminating the need for explicit loops.</li>
+            
+            <li><strong>Convenient Operations:</strong> NumPy provides a rich set of mathematical functions and supports element-wise operations, making complex numerical computations straightforward with simple syntax.</li>
+            
+            <li><strong>Broadcasting:</strong> NumPy allows arithmetic operations between arrays of different shapes without explicit replication of data, making code more concise and efficient.</li>
+            
+            <li><strong>Vectorization:</strong> You can perform operations on entire arrays at once without writing loops, which leads to cleaner, more readable code and better performance.</li>
+            
+            <li><strong>Integration with Scientific Libraries:</strong> NumPy serves as the foundation for many scientific computing libraries like SciPy, Pandas, Matplotlib, and scikit-learn, providing seamless interoperability.</li>
+            
+            <li><strong>Multidimensional Support:</strong> NumPy naturally handles multidimensional arrays (matrices, tensors) with intuitive indexing and slicing operations.</li>
+        </ul>
+        
+        <h2>2. What is a DataFrame?</h2>
+        
+        <p>A DataFrame is a two-dimensional labeled data structure in the Pandas library, similar to a spreadsheet or SQL table. It consists of rows and columns where each column can contain different data types (integers, floats, strings, etc.).</p>
+        
+        <div class="highlight-box">
+            <h3>Key Characteristics:</h3>
+            <ul>
+                <li>It has both row and column labels (indexes)</li>
+                <li>Columns can have different data types</li>
+                <li>It provides powerful data manipulation capabilities including filtering, grouping, merging, and aggregation</li>
+                <li>Data can be easily accessed using labels or integer positions</li>
+                <li>It's built on top of NumPy arrays for efficient computation</li>
+            </ul>
+        </div>
+        
+        <h3>Example:</h3>
+        <pre>import pandas as pd
+
+df = pd.DataFrame({
+    'Name': ['Alice', 'Bob', 'Charlie'],
+    'Age': [25, 30, 35],
+    'Salary': [50000, 60000, 70000]
+})</pre>
+        
+        <h2>3. Aggregate Functions</h2>
+        
+        <p>An <strong>aggregate function</strong> is a function that performs a calculation on a set of values and returns a single summary value. These functions reduce the dimensionality of data by computing statistics like sum, mean, maximum, etc.</p>
+        
+        <h3>Aggregate Functions in NumPy:</h3>
+        
+        <p><strong>Statistical Functions:</strong></p>
+        <ul>
+            <li><code>np.sum()</code> - Calculates the sum of array elements</li>
+            <li><code>np.mean()</code> - Computes the arithmetic mean</li>
+            <li><code>np.median()</code> - Finds the median value</li>
+            <li><code>np.std()</code> - Calculates standard deviation</li>
+            <li><code>np.var()</code> - Computes variance</li>
+        </ul>
+        
+        <p><strong>Extrema Functions:</strong></p>
+        <ul>
+            <li><code>np.min()</code> - Returns minimum value</li>
+            <li><code>np.max()</code> - Returns maximum value</li>
+            <li><code>np.argmin()</code> - Returns index of minimum value</li>
+            <li><code>np.argmax()</code> - Returns index of maximum value</li>
+        </ul>
+        
+        <p><strong>Other Aggregate Functions:</strong></p>
+        <ul>
+            <li><code>np.prod()</code> - Calculates product of all elements</li>
+            <li><code>np.cumsum()</code> - Computes cumulative sum</li>
+            <li><code>np.cumprod()</code> - Computes cumulative product</li>
+            <li><code>np.percentile()</code> - Calculates nth percentile</li>
+            <li><code>np.average()</code> - Computes weighted average</li>
+        </ul>
+        
+        <div class="highlight-box">
+            <p><strong>Axis Parameter:</strong> Most aggregate functions accept an axis parameter to perform operations along specific dimensions (axis=0 for columns, axis=1 for rows in 2D arrays).</p>
+        </div>
+        
+        <h3>Example:</h3>
+        <pre>arr = np.array([[1, 2, 3], [4, 5, 6]])
+np.sum(arr)           # Returns 21 (sum of all elements)
+np.sum(arr, axis=0)   # Returns [5, 7, 9] (column-wise sum)
+np.mean(arr, axis=1)  # Returns [2., 5.] (row-wise mean)</pre>
+    </div>
+    
+    <div class="page">
+        <h2>4. (i) Broadcasting (7 marks)</h2>
+        
+        <p><strong>Broadcasting</strong> is a mechanism in NumPy that allows arithmetic operations between arrays of different shapes without explicitly replicating data. It automatically expands smaller arrays to match the shape of larger arrays during operations, making vectorized operations possible without unnecessary memory consumption.</p>
+        
+        <h3>Rules of Broadcasting:</h3>
+        
+        <p><strong>Rule 1: Dimension Compatibility</strong></p>
+        <p>If arrays have different numbers of dimensions, the shape of the smaller array is padded with ones on the left side until both shapes have the same length.</p>
+        
+        <p><strong>Rule 2: Size Compatibility</strong></p>
+        <p>Arrays are compatible along a dimension if they have the same size in that dimension, or if one of them has size 1.</p>
+        
+        <p><strong>Rule 3: Stretching</strong></p>
+        <p>If one array has size 1 in a dimension, it is stretched (virtually replicated) to match the size of the other array along that dimension.</p>
+        
+        <p><strong>Rule 4: Incompatibility</strong></p>
+        <p>If the sizes disagree in any dimension and neither is 1, broadcasting fails and raises a ValueError.</p>
+        
+        <h3>Examples:</h3>
+        
+        <pre>import numpy as np
+
+# Example 1: Scalar broadcasting
+arr = np.array([1, 2, 3, 4])
+result = arr + 10
+# Result: [11, 12, 13, 14]
+# The scalar 10 is broadcast to [10, 10, 10, 10]
+
+# Example 2: 1D array with 2D array
+matrix = np.array([[1, 2, 3],
+                   [4, 5, 6],
+                   [7, 8, 9]])  # Shape: (3, 3)
+
+vector = np.array([10, 20, 30])  # Shape: (3,)
+
+result = matrix + vector
+# Result: [[11, 22, 33],
+#          [14, 25, 36],
+#          [17, 28, 39]]
+# vector is broadcast to each row
+
+# Example 3: Column vector broadcasting
+column = np.array([[1], [2], [3]])  # Shape: (3, 1)
+row = np.array([10, 20, 30])        # Shape: (3,)
+
+result = column + row  # Shape: (3, 3)
+# Result: [[11, 21, 31],
+#          [12, 22, 32],
+#          [13, 23, 33]]</pre>
+        
+        <p>In the third example, the column vector (3,1) is broadcast across columns and the row vector (3,) is broadcast down rows, creating a full 3×3 result matrix.</p>
+        
+        <h2>4. (ii) Mapping Between Python Operators and Pandas Methods (6 marks)</h2>
+        
+        <p>Pandas provides both operator syntax and explicit method calls for various operations. This flexibility allows for more readable code and additional functionality through method parameters.</p>
+        
+        <h3>Arithmetic Operations:</h3>
+        
+        <table>
+            <tr>
+                <th>Python Operator</th>
+                <th>Pandas Method</th>
+                <th>Description</th>
+            </tr>
+            <tr>
+                <td><code>+</code></td>
+                <td><code>.add()</code></td>
+                <td>Addition</td>
+            </tr>
+            <tr>
+                <td><code>-</code></td>
+                <td><code>.sub()</code> or <code>.subtract()</code></td>
+                <td>Subtraction</td>
+            </tr>
+            <tr>
+                <td><code>*</code></td>
+                <td><code>.mul()</code> or <code>.multiply()</code></td>
+                <td>Multiplication</td>
+            </tr>
+            <tr>
+                <td><code>/</code></td>
+                <td><code>.div()</code> or <code>.divide()</code></td>
+                <td>Division</td>
+            </tr>
+            <tr>
+                <td><code>//</code></td>
+                <td><code>.floordiv()</code></td>
+                <td>Floor division</td>
+            </tr>
+            <tr>
+                <td><code>%</code></td>
+                <td><code>.mod()</code></td>
+                <td>Modulo</td>
+            </tr>
+            <tr>
+                <td><code>**</code></td>
+                <td><code>.pow()</code></td>
+                <td>Exponentiation</td>
+            </tr>
+        </table>
+        
+        <h3>Comparison Operations:</h3>
+        
+        <table>
+            <tr>
+                <th>Python Operator</th>
+                <th>Pandas Method</th>
+                <th>Description</th>
+            </tr>
+            <tr>
+                <td><code>></code></td>
+                <td><code>.gt()</code></td>
+                <td>Greater than</td>
+            </tr>
+            <tr>
+                <td><code><</code></td>
+                <td><code>.lt()</code></td>
+                <td>Less than</td>
+            </tr>
+            <tr>
+                <td><code>>=</code></td>
+                <td><code>.ge()</code></td>
+                <td>Greater than or equal</td>
+            </tr>
+            <tr>
+                <td><code><=</code></td>
+                <td><code>.le()</code></td>
+                <td>Less than or equal</td>
+            </tr>
+            <tr>
+                <td><code>==</code></td>
+                <td><code>.eq()</code></td>
+                <td>Equal to</td>
+            </tr>
+            <tr>
+                <td><code>!=</code></td>
+                <td><code>.ne()</code></td>
+                <td>Not equal to</td>
+            </tr>
+        </table>
+        
+        <h3>Advantages of Using Methods:</h3>
+        
+        <p><strong>Fill Value Parameter:</strong> Methods accept a <code>fill_value</code> parameter to replace missing values during operations.</p>
+        <pre>df1.add(df2, fill_value=0)  # Treats NaN as 0</pre>
+        
+        <p><strong>Axis Parameter:</strong> You can specify the axis for operations.</p>
+        <pre>df.sub(series, axis=0)  # Subtract series along rows</pre>
+        
+        <p><strong>Better Handling of Missing Data:</strong> Methods provide more control over how NaN values are handled during operations.</p>
+        
+        <h3>Example:</h3>
+        <pre>import pandas as pd
+
+df1 = pd.DataFrame({'A': [1, 2], 'B': [3, 4]})
+df2 = pd.DataFrame({'A': [5, 6], 'B': [7, 8]})
+
+# Using operator
+result1 = df1 + df2
+
+# Using method (equivalent)
+result2 = df1.add(df2)
+
+# Method with fill_value for handling missing data
+df3 = pd.DataFrame({'A': [1, None], 'B': [3, 4]})
+result3 = df3.add(df2, fill_value=0)</pre>
+        
+        <p>The method syntax is particularly useful when you need fine-grained control over how operations handle missing data, different axes, or when chaining multiple operations together for better readability.</p>
+        
+        <div class="footer">
+            <p>Good luck with your test! Practice writing code examples for each concept.</p>
+        </div>
+    </div>
+    
+    <script>
+        // Add print functionality
+        document.querySelector('.print-btn').addEventListener('click', function() {
+            window.print();
+        });
+    </script>
+</body>
+</html>
